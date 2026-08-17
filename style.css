@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #ff9a9e,
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 80% 80%,
+            #a18cd1,
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #667eea,
+            #764ba2
+        );
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   600 x 600 MOVEMENT AREA
+   ========================= */
+
+.game-area {
+
+    width: 600px;
+    height: 600px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* You can remove this border later */
+    border: 2px dashed rgba(255, 255, 255, 0.25);
+
+    border-radius: 30px;
+}
+
+
+/* =========================
+   CARD
+   ========================= */
+
+.card {
+
+    width: 90%;
+    max-width: 550px;
+
+    padding: 60px 40px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.2);
+
+}
+
+
+/* =========================
+   QUESTION
+   ========================= */
+
+h1 {
+
+    color: white;
+
+    font-size: 42px;
+
+    margin-bottom: 40px;
+
+    text-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.2);
+
+}
+
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 25px;
+
+}
+
+
+button {
+
+    width: 120px;
+
+    padding: 14px 20px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        left 0.35s ease,
+        top 0.35s ease,
+        transform 0.2s ease;
+
+}
+
+
+button:hover {
+
+    transform: scale(1.08);
+
+}
+
+
+/* YES */
+
+#yesBtn {
+
+    background: #2ecc71;
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px rgba(46, 204, 113, 0.4);
+
+}
+
+
+/* NO */
+
+#noBtn {
+
+    background: #ff4757;
+
+    color: white;
+
+    z-index: 10;
+
+    box-shadow:
+        0 8px 20px rgba(255, 71, 87, 0.4);
+
+}
+
+
+/* =========================
+   RESULT
+   ========================= */
+
+#result {
+
+    display: none;
+
+}
+
+
+#result h2 {
+
+    color: white;
+
+    font-size: 38px;
+
+    text-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.25);
+
+    animation: pop 0.5s ease;
+
+}
+
+
+@keyframes pop {
+
+    0% {
+
+        transform: scale(0.5);
+
+        opacity: 0;
+
+    }
+
+    70% {
+
+        transform: scale(1.1);
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 650px) {
+
+    .game-area {
+
+        width: 95vw;
+        height: 95vw;
+
+        max-width: 600px;
+        max-height: 600px;
+
+    }
+
+    .card {
+
+        width: 90%;
+
+        padding: 40px 20px;
+
+    }
+
+    h1 {
+
+        font-size: 32px;
+
+    }
+
+    #result h2 {
+
+        font-size: 28px;
+
+    }
+
+}
